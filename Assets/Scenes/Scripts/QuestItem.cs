@@ -1,16 +1,24 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class QuestItem : MonoBehaviour
 {
-    public Text dialogueText;
+    public string itemName = "Health Potion"; // This should now be visible in Inspector
 
     void OnMouseDown()
     {
-        if (dialogueText != null)
+        // Check if InventoryManager exists
+        if (InventoryManager.instance != null)
         {
-            dialogueText.text = "You found a Health Potion!";
-            Destroy(gameObject); // Makes the item disappear
+            // Add to inventory
+            InventoryManager.instance.AddItem(itemName);
+            Debug.Log("Collected: " + itemName);
         }
+        else
+        {
+            Debug.LogError("InventoryManager not found!");
+        }
+
+        // Remove from world
+        Destroy(gameObject);
     }
 }
